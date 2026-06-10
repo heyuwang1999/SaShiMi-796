@@ -1,0 +1,34 @@
+# MusicMamba — requirements for the Mamba + neural-codec audio model.
+#
+# The CORE model and unit tests (delay.py, mamba_block.py, music_model.py,
+# test_music.py) depend ONLY on torch + torchaudio, so they run on a CPU-only
+# box without any of the packages below. Everything else here is needed for the
+# full Colab pipeline (codec encode/decode, training, generation).
+#
+# Install on Colab with:
+#     pip install -r requirements-music.txt
+#
+# Note: mamba-ssm and causal-conv1d are CUDA-only. They are optional — if they
+# are missing, mamba_block.py transparently falls back to a pure-PyTorch
+# selective-scan implementation (slower, but correct and CPU-friendly).
+
+torch>=2.1
+torchaudio>=2.1
+
+# Neural audio codecs (the audio <-> token representation).
+transformers>=4.40        # EnCodec 32 kHz (default codec) — clean, no protobuf needed
+# descript-audio-codec>=1.0  # OPTIONAL: DAC 44.1 kHz (high fidelity). Commented out
+#                            # because it pins an OLD protobuf, which conflicts with
+#                            # preinstalled Google/TensorFlow packages on Colab (the
+#                            # warnings are harmless). Install it only if you use
+#                            # --codec dac44, and restart the runtime afterward.
+
+# Selective SSM kernels (CUDA-only; optional, fallback exists).
+mamba-ssm>=2.0
+causal-conv1d>=1.2
+
+# Audio I/O and utilities.
+soundfile>=0.12
+einops>=0.7
+tqdm>=4.64
+numpy

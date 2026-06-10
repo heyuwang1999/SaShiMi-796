@@ -1,0 +1,55 @@
+# ---- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Virtual environments ---------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+.python-version
+
+# ---- Jupyter ----------------------------------------------------------------
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# ---- Datasets, checkpoints & generated audio (large / reproducible) ---------
+# Encoded codec caches and SaShiMi/MusicMamba training data.
+datasets/
+# Model checkpoints (train.py -> models/, train_music.py -> --model-dir).
+models/
+# Generated samples and experiment outputs.
+outputs/
+audio/
+# Model/checkpoint and audio file types, wherever they land.
+*.zip
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.wav
+*.flac
+*.mp3
+*.ogg
+# Default generation output of generate_music.py.
+continuation.wav
+
+# ---- PyKeOps build cache ----------------------------------------------------
+*.so
+keops*/
+
+# ---- OS / editor ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
